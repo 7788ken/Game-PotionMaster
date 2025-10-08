@@ -1,0 +1,6 @@
+flutter:
+  assets:
+    - assets/images/
+    - assets/sounds/
+    - assets/animations/
+    - assets/config/employee_titles.json
