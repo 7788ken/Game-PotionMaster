@@ -1,0 +1,188 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2025-10-09",
+  "designBasis": "基于原始游戏策划文档的员工系统设计",
+  "skills": {
+    "procurement": {
+      "id": "procurement",
+      "name": "采购",
+      "description": "自动采购原料，成本降低",
+      "maxHireCount": 1,
+      "effectType": "cost_reduction",
+      "titles": [
+        {"level": 1, "title": "采购学徒", "effect": 0.01},
+        {"level": 2, "title": "采购学徒", "effect": 0.02},
+        {"level": 3, "title": "实习采购", "effect": 0.03},
+        {"level": 4, "title": "正式采购", "effect": 0.04},
+        {"level": 5, "title": "正式采购", "effect": 0.05},
+        {"level": 6, "title": "高级采购", "effect": 0.06},
+        {"level": 7, "title": "高级采购", "effect": 0.07},
+        {"level": 8, "title": "资深采购", "effect": 0.08},
+        {"level": 9, "title": "采购专家", "effect": 0.09},
+        {"level": 10, "title": "采购大师", "effect": 0.10}
+      ]
+    },
+    "composition": {
+      "id": "composition",
+      "name": "合成",
+      "description": "增加药水合成栏位（员工扩容）和成功率提升",
+      "maxHireCount": -1,
+      "effectType": ["queue_slots", "success_rate_boost"],
+      "titles": [
+        {"level": 1, "title": "炼金学徒", "effect": 0.01},
+        {"level": 2, "title": "炼金学徒", "effect": 0.02},
+        {"level": 3, "title": "见习炼金师", "effect": 0.03},
+        {"level": 4, "title": "见习炼金师", "effect": 0.04},
+        {"level": 5, "title": "正式炼金师", "effect": 0.05},
+        {"level": 6, "title": "正式炼金师", "effect": 0.06},
+        {"level": 7, "title": "高级炼金师", "effect": 0.07},
+        {"level": 8, "title": "高级炼金师", "effect": 0.08},
+        {"level": 9, "title": "皇家炼金师", "effect": 0.09},
+        {"level": 10, "title": "大炼金术士", "effect": 0.10}
+      ]
+    },
+    "emergency": {
+      "id": "emergency",
+      "name": "应急",
+      "description": "自动处理随机事件，处理成功率提升",
+      "maxHireCount": 1,
+      "effectType": "event_success_boost",
+      "titles": [
+        {"level": 1, "title": "见习守护者", "effect": 0.01},
+        {"level": 2, "title": "见习守护者", "effect": 0.02},
+        {"level": 3, "title": "应急学徒", "effect": 0.03},
+        {"level": 4, "title": "应急学徒", "effect": 0.04},
+        {"level": 5, "title": "守护能手", "effect": 0.05},
+        {"level": 6, "title": "守护能手", "effect": 0.06},
+        {"level": 7, "title": "高级守护者", "effect": 0.07},
+        {"level": 8, "title": "高级守护者", "effect": 0.08},
+        {"level": 9, "title": "危机专家", "effect": 0.09},
+        {"level": 10, "title": "秩序守护者", "effect": 0.10}
+      ]
+    },
+    "sales": {
+      "id": "sales",
+      "name": "销售",
+      "description": "自动上架与定价，购买意愿提升",
+      "maxHireCount": 1,
+      "effectType": "purchase_willingness_boost",
+      "titles": [
+        {"level": 1, "title": "见习店员", "effect": 0.01},
+        {"level": 2, "title": "见习店员", "effect": 0.02},
+        {"level": 3, "title": "商品陈列师", "effect": 0.03},
+        {"level": 4, "title": "商品陈列师", "effect": 0.04},
+        {"level": 5, "title": "销售顾问", "effect": 0.05},
+        {"level": 6, "title": "销售顾问", "effect": 0.06},
+        {"level": 7, "title": "市场主管", "effect": 0.07},
+        {"level": 8, "title": "市场主管", "effect": 0.08},
+        {"level": 9, "title": "商业奇才", "effect": 0.09},
+        {"level": 10, "title": "商会执事", "effect": 0.10}
+      ]
+    }
+  },
+  "hireSystem": {
+    "refreshInterval": 86400,
+    "appearChance": {"min": 0.10, "max": 0.30},
+    "maxLevel": 10,
+    "minLevel": 1,
+    "baseSalary": {
+      "procurement": {"min": 50, "max": 200},
+      "composition": {"min": 40, "max": 180},
+      "emergency": {"min": 60, "max": 220},
+      "sales": {"min": 45, "max": 190}
+    }
+  },
+  "employeeGeneration": {
+    "namePool": {
+      "male": [
+        "艾德里安", "巴尔萨", "塞缪尔", "提摩西", "维克多",
+        "威廉", "泽维尔", "尤利安", "莱纳斯", "马库斯",
+        "奥利弗", "彼得", "昆汀", "雷蒙德", "斯坦尼斯"
+      ],
+      "female": [
+        "艾米莉", "布兰妮", "塞西莉亚", "黛安娜", "艾莉诺",
+        "菲奥娜", "吉娜薇", "海伦", "伊莎贝拉", "朱丽叶",
+        "卡洛琳", "露易丝", "玛格丽特", "娜塔莉", "奥利维亚"
+      ]
+    },
+    "traits": [
+      {"name": "勤奋", "salaryModifier": 0.9, "performanceModifier": 1.1},
+      {"name": "贪婪", "salaryModifier": 1.2, "performanceModifier": 1.0},
+      {"name": "经验丰富", "salaryModifier": 1.1, "performanceModifier": 1.15},
+      {"name": "新手", "salaryModifier": 0.8, "performanceModifier": 0.9},
+      {"name": "可靠", "salaryModifier": 1.0, "performanceModifier": 1.05},
+      {"name": "高效", "salaryModifier": 1.15, "performanceModifier": 1.2}
+    ]
+  },
+  "experienceSystem": {
+    "levelExp": [
+      {"level": 1, "totalExp": 0, "nextLevelExp": 100},
+      {"level": 2, "totalExp": 100, "nextLevelExp": 250},
+      {"level": 3, "totalExp": 350, "nextLevelExp": 450},
+      {"level": 4, "totalExp": 800, "nextLevelExp": 700},
+      {"level": 5, "totalExp": 1500, "nextLevelExp": 1000},
+      {"level": 6, "totalExp": 2500, "nextLevelExp": 1400},
+      {"level": 7, "totalExp": 3900, "nextLevelExp": 1900},
+      {"level": 8, "totalExp": 5800, "nextLevelExp": 2500},
+      {"level": 9, "totalExp": 8300, "nextLevelExp": 3200},
+      {"level": 10, "totalExp": 11500, "nextLevelExp": 0}
+    ],
+    "expGainRates": {
+      "task_completion": {"base": 10, "levelMultiplier": 2},
+      "successful_event": {"base": 15, "levelMultiplier": 3},
+      "daily_bonus": {"base": 5, "levelMultiplier": 1}
+    }
+  },
+  "strategySystem": {
+    "procurement": {
+      "dailyPurchaseLimits": {
+        "type": "per_item",
+        "options": ["unlimited", "custom_limit"]
+      },
+      "prioritySettings": {
+        "type": "drag_sort",
+        "description": "玩家可拖拽调整采购优先级"
+      },
+      "pricePremium": {
+        "type": "percentage",
+        "range": {"min": 0, "max": 50, "default": 20},
+        "description": "愿意为稀缺原料支付的溢价百分比"
+      },
+      "autoPurchase": {
+        "enabled": true,
+        "conditions": {
+          "stock_below_threshold": true,
+          "price_within_limit": true,
+          "budget_available": true
+        }
+      }
+    },
+    "composition": {
+      "effect": ["queue_slots", "success_rate_boost"],
+      "description": "合成技能增加药水合成栏位（员工扩容）和成功率提升，无需策略设置",
+      "queueSlotsCalculation": "level // 2, 等级1不加成",
+      "baseSlots": 5
+    },
+    "emergency": {
+      "autoHandle": {
+        "type": "toggle",
+        "enabled": false,
+        "description": "开关设置：是否自动处理随机事件"
+      }
+    },
+    "sales": {
+      "productRules": {
+        "type": "per_product",
+        "maxRules": 3,
+        "conditions": ["greater_than", "less_than", "equals"],
+        "description": "为每个商品设置最多3条上架规则",
+        "example": {
+          "condition": "less_than_or_equal",
+          "stockThreshold": 5,
+          "stockAmount": 10,
+          "price": 150
+        }
+      }
+    }
+  }
+}
