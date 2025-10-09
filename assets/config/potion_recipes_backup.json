@@ -1,0 +1,741 @@
+{
+  "version": "2.0",
+  "lastUpdated": "2025-10-09",
+  "designBasis": "基于原始游戏策划文档的合成规则设计",
+  "categories": {
+    "healing": {
+      "name": "治疗恢复类",
+      "description": "恢复生命值和治疗负面状态的药水"
+    },
+    "enhancement": {
+      "name": "增益强化类",
+      "description": "提升各项属性和能力的药水"
+    },
+    "elemental": {
+      "name": "魔法元素类",
+      "description": "蕴含元素力量的魔法药水"
+    },
+    "special": {
+      "name": "特殊功能类",
+      "description": "具有特殊功能和效果的药水"
+    },
+    "legendary": {
+      "name": "神话传说类",
+      "description": "传说中的禁忌和创世级药水"
+    }
+  },
+  "successRateRules": {
+    "formula_crafting": {
+      "common": 0.70,
+      "rare": 0.30,
+      "epic": 0.15,
+      "legendary": 0.05
+    },
+    "free_crafting": {
+      "base": 0.15,
+      "undiscovered_penalty": 0.5
+    }
+  },
+  "recipes": {
+    "healing_minor": {
+      "id": "healing_minor",
+      "name": "基础治疗药水",
+      "category": "healing",
+      "rarity": "common",
+      "discovered": false,
+      "ingredients": {
+        "herb_basil": 2,
+        "herb_mint": 1
+      },
+      "craftSeconds": 15,
+      "sellPrice": 25,
+      "effects": [
+        {
+          "type": "heal",
+          "value": 50,
+          "duration": 0
+        }
+      ],
+      "description": "最基础的治疗药水，学徒炼金师的入门作品",
+      "iconPath": "assets/icons/potions/healing_minor.png",
+      "particleEffect": "healing_sparkle",
+      "soundEffect": "potion_minor_heal"
+    },
+    "healing_standard": {
+      "id": "healing_standard",
+      "name": "标准治疗药水",
+      "category": "healing",
+      "rarity": "common",
+      "unlockLevel": 5,
+      "ingredients": {
+        "herb_ginseng": 1,
+        "herb_chamomile": 2,
+        "mineral_salt": 1
+      },
+      "baseSuccessRate": 0.70,
+      "craftSeconds": 300,
+      "sellPrice": 150,
+      "effects": [
+        {
+          "type": "heal",
+          "value": 200,
+          "duration": 0
+        }
+      ],
+      "description": "效果显著的治疗药水，冒险者常备物品",
+      "iconPath": "assets/icons/potions/healing_standard.png",
+      "particleEffect": "healing_glow",
+      "soundEffect": "potion_standard_heal"
+    },
+    "healing_greater": {
+      "id": "healing_greater",
+      "name": "强效治疗药水",
+      "category": "healing",
+      "rarity": "rare",
+      "unlockLevel": 10,
+      "ingredients": {
+        "herb_dragonleaf": 1,
+        "herb_ginseng": 2,
+        "mineral_silver": 1
+      },
+      "baseSuccessRate": 0.60,
+      "craftSeconds": 600,
+      "sellPrice": 800,
+      "effects": [
+        {
+          "type": "heal",
+          "value": 500,
+          "duration": 0
+        },
+        {
+          "type": "regeneration",
+          "value": 50,
+          "duration": 60
+        }
+      ],
+      "description": "蕴含龙族力量的强效治疗药剂",
+      "iconPath": "assets/icons/potions/healing_greater.png",
+      "particleEffect": "healing_dragon_aura",
+      "soundEffect": "potion_greater_heal"
+    },
+    "healing_supreme": {
+      "id": "healing_supreme",
+      "name": "生命药水",
+      "category": "healing",
+      "rarity": "epic",
+      "unlockLevel": 20,
+      "ingredients": {
+        "herb_ancient_tree": 1,
+        "herb_dragonleaf": 2,
+        "essence_life": 1
+      },
+      "baseSuccessRate": 0.45,
+      "craftSeconds": 1200,
+      "sellPrice": 3000,
+      "effects": [
+        {
+          "type": "full_heal",
+          "value": 0,
+          "duration": 0
+        },
+        {
+          "type": "temp_hp_boost",
+          "value": 100,
+          "duration": 300
+        }
+      ],
+      "description": "千年古树的生命精华凝聚而成",
+      "iconPath": "assets/icons/potions/healing_supreme.png",
+      "particleEffect": "life_essence_burst",
+      "soundEffect": "potion_supreme_heal"
+    },
+    "resurrection": {
+      "id": "resurrection",
+      "name": "复活药水",
+      "category": "healing",
+      "rarity": "legendary",
+      "unlockLevel": 30,
+      "specialUnlock": "main_quest_completed",
+      "ingredients": {
+        "animal_phoenix_feather": 1,
+        "essence_life": 2,
+        "herb_world_tree": 1
+      },
+      "baseSuccessRate": 0.25,
+      "craftSeconds": 2400,
+      "sellPrice": 15000,
+      "effects": [
+        {
+          "type": "resurrect",
+          "value": 100,
+          "duration": 0
+        }
+      ],
+      "description": "传说中的不死鸟之力，能够逆转死亡",
+      "iconPath": "assets/icons/potions/resurrection.png",
+      "particleEffect": "phoenix_rebirth",
+      "soundEffect": "potion_resurrect"
+    },
+    "strength_minor": {
+      "id": "strength_minor",
+      "name": "力量药水",
+      "category": "enhancement",
+      "rarity": "common",
+      "unlockLevel": 3,
+      "ingredients": {
+        "animal_horn": 1,
+        "mineral_iron": 2
+      },
+      "baseSuccessRate": 0.70,
+      "craftSeconds": 60,
+      "sellPrice": 80,
+      "effects": [
+        {
+          "type": "attribute_boost",
+          "attribute": "strength",
+          "value": 10,
+          "duration": 1800
+        }
+      ],
+      "description": "增强物理力量的基础药剂",
+      "iconPath": "assets/icons/potions/strength_minor.png",
+      "particleEffect": "strength_glow",
+      "soundEffect": "potion_strength"
+    },
+    "agility_minor": {
+      "id": "agility_minor",
+      "name": "敏捷药水",
+      "category": "enhancement",
+      "rarity": "common",
+      "unlockLevel": 3,
+      "ingredients": {
+        "animal_tooth": 2,
+        "herb_mint": 1
+      },
+      "baseSuccessRate": 0.72,
+      "craftSeconds": 45,
+      "sellPrice": 75,
+      "effects": [
+        {
+          "type": "attribute_boost",
+          "attribute": "agility",
+          "value": 10,
+          "duration": 1800
+        }
+      ],
+      "description": "提升反应速度和灵活性",
+      "iconPath": "assets/icons/potions/agility_minor.png",
+      "particleEffect": "agility_sparkle",
+      "soundEffect": "potion_agility"
+    },
+    "intelligence_minor": {
+      "id": "intelligence_minor",
+      "name": "智力药水",
+      "category": "enhancement",
+      "rarity": "common",
+      "unlockLevel": 4,
+      "ingredients": {
+        "herb_moonpetal": 1,
+        "mineral_copper": 2
+      },
+      "baseSuccessRate": 0.65,
+      "craftSeconds": 90,
+      "sellPrice": 120,
+      "effects": [
+        {
+          "type": "attribute_boost",
+          "attribute": "intelligence",
+          "value": 10,
+          "duration": 1800
+        },
+        {
+          "type": "mana_regen",
+          "value": 5,
+          "duration": 1800
+        }
+      ],
+      "description": "增强魔法智慧和法力恢复",
+      "iconPath": "assets/icons/potions/intelligence_minor.png",
+      "particleEffect": "intelligence_aura",
+      "soundEffect": "potion_intelligence"
+    },
+    "dragon_power": {
+      "id": "dragon_power",
+      "name": "龙之力药水",
+      "category": "enhancement",
+      "rarity": "rare",
+      "unlockLevel": 15,
+      "specialUnlock": "dragon_slayer",
+      "ingredients": {
+        "animal_dragon_scale": 1,
+        "herb_dragonleaf": 2,
+        "mineral_iron": 1
+      },
+      "baseSuccessRate": 0.50,
+      "craftSeconds": 900,
+      "sellPrice": 2000,
+      "effects": [
+        {
+          "type": "all_attributes_boost",
+          "value": 15,
+          "duration": 3600
+        },
+        {
+          "type": "dragon_resistance",
+          "value": 50,
+          "duration": 3600
+        }
+      ],
+      "description": "蕴含真龙之力的传奇药剂",
+      "iconPath": "assets/icons/potions/dragon_power.png",
+      "particleEffect": "dragon_power_aura",
+      "soundEffect": "potion_dragon_power"
+    },
+    "phoenix_rebirth": {
+      "id": "phoenix_rebirth",
+      "name": "凤凰重生药水",
+      "category": "enhancement",
+      "rarity": "epic",
+      "unlockLevel": 22,
+      "ingredients": {
+        "animal_phoenix_feather": 1,
+        "herb_sunflower": 2,
+        "essence_fire": 1
+      },
+      "baseSuccessRate": 0.40,
+      "craftSeconds": 1500,
+      "sellPrice": 8000,
+      "effects": [
+        {
+          "type": "auto_resurrect",
+          "value": 50,
+          "duration": 86400
+        }
+      ],
+      "description": "不死鸟的重生祝福",
+      "iconPath": "assets/icons/potions/phoenix_rebirth.png",
+      "particleEffect": "phoenix_flame",
+      "soundEffect": "potion_phoenix"
+    },
+    "fire_minor": {
+      "id": "fire_minor",
+      "name": "火焰药水",
+      "category": "elemental",
+      "rarity": "common",
+      "unlockLevel": 6,
+      "ingredients": {
+        "animal_tooth": 1,
+        "mineral_copper": 2
+      },
+      "baseSuccessRate": 0.68,
+      "craftSeconds": 120,
+      "sellPrice": 100,
+      "effects": [
+        {
+          "type": "resistance",
+          "element": "fire",
+          "value": 20,
+          "duration": 1800
+        },
+        {
+          "type": "damage_boost",
+          "element": "fire",
+          "value": 15,
+          "duration": 1800
+        }
+      ],
+      "description": "抵御火焰侵害的基础药剂",
+      "iconPath": "assets/icons/potions/fire_minor.png",
+      "particleEffect": "fire_resistance",
+      "soundEffect": "potion_fire"
+    },
+    "frost_minor": {
+      "id": "frost_minor",
+      "name": "冰霜药水",
+      "category": "elemental",
+      "rarity": "common",
+      "unlockLevel": 6,
+      "ingredients": {
+        "mineral_salt": 2,
+        "herb_mint": 1
+      },
+      "baseSuccessRate": 0.70,
+      "craftSeconds": 100,
+      "sellPrice": 95,
+      "effects": [
+        {
+          "type": "resistance",
+          "element": "frost",
+          "value": 20,
+          "duration": 1800
+        },
+        {
+          "type": "slow_attack",
+          "value": 30,
+          "duration": 1800
+        }
+      ],
+      "description": "寒冷元素的防护药剂",
+      "iconPath": "assets/icons/potions/frost_minor.png",
+      "particleEffect": "frost_aura",
+      "soundEffect": "potion_frost"
+    },
+    "lightning_minor": {
+      "id": "lightning_minor",
+      "name": "雷电药水",
+      "category": "elemental",
+      "rarity": "rare",
+      "unlockLevel": 12,
+      "ingredients": {
+        "mineral_silver": 1,
+        "mineral_copper": 2,
+        "essence_wind": 1
+      },
+      "baseSuccessRate": 0.55,
+      "craftSeconds": 600,
+      "sellPrice": 1200,
+      "effects": [
+        {
+          "type": "resistance",
+          "element": "lightning",
+          "value": 30,
+          "duration": 3600
+        },
+        {
+          "type": "shock_attack",
+          "value": 25,
+          "duration": 3600
+        }
+      ],
+      "description": "掌控雷电之力的神秘药剂",
+      "iconPath": "assets/icons/potions/lightning_minor.png",
+      "particleEffect": "lightning_spark",
+      "soundEffect": "potion_lightning"
+    },
+    "elemental_mastery": {
+      "id": "elemental_mastery",
+      "name": "元素 mastery 药水",
+      "category": "elemental",
+      "rarity": "epic",
+      "unlockLevel": 25,
+      "ingredients": {
+        "mineral_crystal": 1,
+        "essence_wind": 1,
+        "essence_water": 1,
+        "essence_fire": 1
+      },
+      "baseSuccessRate": 0.35,
+      "craftSeconds": 1800,
+      "sellPrice": 6000,
+      "effects": [
+        {
+          "type": "all_resistance",
+          "value": 50,
+          "duration": 7200
+        },
+        {
+          "type": "all_element_damage",
+          "value": 30,
+          "duration": 7200
+        }
+      ],
+      "description": "四大元素的完美平衡",
+      "iconPath": "assets/icons/potions/elemental_mastery.png",
+      "particleEffect": "elemental_balance",
+      "soundEffect": "potion_elemental_mastery"
+    },
+    "invisibility": {
+      "id": "invisibility",
+      "name": "隐身药水",
+      "category": "special",
+      "rarity": "rare",
+      "unlockLevel": 14,
+      "ingredients": {
+        "herb_chamomile": 2,
+        "essence_wind": 1,
+        "herb_moonpetal": 1
+      },
+      "baseSuccessRate": 0.60,
+      "craftSeconds": 450,
+      "sellPrice": 1800,
+      "effects": [
+        {
+          "type": "invisibility",
+          "value": 70,
+          "duration": 900
+        }
+      ],
+      "description": "如同空气般存在的神奇药剂",
+      "iconPath": "assets/icons/potions/invisibility.png",
+      "particleEffect": "invisibility_cloak",
+      "soundEffect": "potion_invisibility"
+    },
+    "flight": {
+      "id": "flight",
+      "name": "飞行药水",
+      "category": "special",
+      "rarity": "epic",
+      "unlockLevel": 24,
+      "ingredients": {
+        "animal_griffin_claw": 1,
+        "essence_wind": 2,
+        "animal_unicorn_hair": 1
+      },
+      "baseSuccessRate": 0.45,
+      "craftSeconds": 1200,
+      "sellPrice": 5000,
+      "effects": [
+        {
+          "type": "flight",
+          "value": 100,
+          "duration": 1800
+        }
+      ],
+      "description": "获得天空之力的传说药剂",
+      "iconPath": "assets/icons/potions/flight.png",
+      "particleEffect": "wind_wings",
+      "soundEffect": "potion_flight"
+    },
+    "time_acceleration": {
+      "id": "time_acceleration",
+      "name": "时间加速药水",
+      "category": "special",
+      "rarity": "legendary",
+      "unlockLevel": 35,
+      "specialUnlock": "time_mastery",
+      "ingredients": {
+        "essence_time": 1,
+        "essence_water": 2
+      },
+      "baseSuccessRate": 0.30,
+      "craftSeconds": 3000,
+      "sellPrice": 25000,
+      "effects": [
+        {
+          "type": "time_acceleration",
+          "value": 50,
+          "duration": 600
+        }
+      ],
+      "description": "操控时间流速的禁忌药剂",
+      "iconPath": "assets/icons/potions/time_acceleration.png",
+      "particleEffect": "time_distortion",
+      "soundEffect": "potion_time"
+    },
+    "teleport": {
+      "id": "teleport",
+      "name": "空间传送药水",
+      "category": "special",
+      "rarity": "epic",
+      "unlockLevel": 28,
+      "ingredients": {
+        "herb_void_flower": 1,
+        "essence_wind": 2
+      },
+      "baseSuccessRate": 0.40,
+      "craftSeconds": 1500,
+      "sellPrice": 8000,
+      "effects": [
+        {
+          "type": "teleport",
+          "value": 100,
+          "duration": 0
+        }
+      ],
+      "description": "突破空间限制的魔法药剂",
+      "iconPath": "assets/icons/potions/teleport.png",
+      "particleEffect": "space_rift",
+      "soundEffect": "potion_teleport"
+    },
+    "creation": {
+      "id": "creation",
+      "name": "创世药水",
+      "category": "legendary",
+      "rarity": "legendary",
+      "unlockLevel": 40,
+      "specialUnlock": "elemental_balance",
+      "ingredients": {
+        "herb_world_tree": 1,
+        "essence_chaos": 1,
+        "essence_order": 1,
+        "essence_life": 1
+      },
+      "baseSuccessRate": 0.20,
+      "craftSeconds": 3600,
+      "sellPrice": 100000,
+      "effects": [
+        {
+          "type": "create_demiplane",
+          "value": 100,
+          "duration": 604800
+        }
+      ],
+      "description": "模拟创世神力的终极药剂",
+      "iconPath": "assets/icons/potions/creation.png",
+      "particleEffect": "creation_big_bang",
+      "soundEffect": "potion_creation"
+    },
+    "dragon_ascension": {
+      "id": "dragon_ascension",
+      "name": "龙神化药剂",
+      "category": "legendary",
+      "rarity": "legendary",
+      "unlockLevel": 45,
+      "specialUnlock": "dragon_lord",
+      "ingredients": {
+        "animal_dragon_heart": 1,
+        "animal_dragon_scale": 3,
+        "essence_chaos": 1
+      },
+      "baseSuccessRate": 0.15,
+      "craftSeconds": 3000,
+      "sellPrice": 80000,
+      "effects": [
+        {
+          "type": "dragon_transformation",
+          "value": 100,
+          "duration": 3600
+        }
+      ],
+      "description": "与古龙合体的禁忌变身药剂",
+      "iconPath": "assets/icons/potions/dragon_ascension.png",
+      "particleEffect": "dragon_transformation",
+      "soundEffect": "potion_dragon_ascension"
+    },
+    "immortality": {
+      "id": "immortality",
+      "name": "不死药",
+      "category": "legendary",
+      "rarity": "legendary",
+      "unlockLevel": 50,
+      "specialUnlock": "life_quest_complete",
+      "ingredients": {
+        "mineral_soul_gem": 1,
+        "animal_phoenix_feather": 2,
+        "herb_world_tree": 1,
+        "essence_life": 2
+      },
+      "baseSuccessRate": 0.10,
+      "craftSeconds": 3600,
+      "sellPrice": 200000,
+      "effects": [
+        {
+          "type": "immortality",
+          "value": 100,
+          "duration": 0
+        }
+      ],
+      "description": "代价沉重的永生药剂",
+      "iconPath": "assets/icons/potions/immortality.png",
+      "particleEffect": "immortality_aura",
+      "soundEffect": "potion_immortality"
+    }
+  },
+  "proficiencySystem": {
+    "levels": [
+      {
+        "name": "新手",
+        "craftCountMin": 0,
+        "craftCountMax": 10,
+        "successRateModifier": -0.10,
+        "timeModifier": 1.0
+      },
+      {
+        "name": "熟练",
+        "craftCountMin": 11,
+        "craftCountMax": 50,
+        "successRateModifier": 0.0,
+        "timeModifier": 1.0
+      },
+      {
+        "name": "专家",
+        "craftCountMin": 51,
+        "craftCountMax": 100,
+        "successRateModifier": 0.10,
+        "timeModifier": 0.9
+      },
+      {
+        "name": "大师",
+        "craftCountMin": 101,
+        "craftCountMax": -1,
+        "successRateModifier": 0.20,
+        "timeModifier": 0.8
+      }
+    ],
+    "rewards": {
+      "milestone50": {
+        "randomMaterials": true,
+        "materialRarity": "rare"
+      },
+      "milestone100": {
+        "recipeUpgrade": true,
+        "perfectVersion": true
+      }
+    }
+  },
+  "mutationSystem": {
+    "inspirationChance": 0.05,
+    "specialEquipmentBonus": 0.15,
+    "celestialBonus": 0.25,
+    "mutationTypes": [
+      {
+        "type": "enhanced_effect",
+        "weight": 40,
+        "effectMultiplier": [1.5, 2.0]
+      },
+      {
+        "type": "extended_duration",
+        "weight": 30,
+        "durationMultiplier": [1.5, 3.0]
+      },
+      {
+        "type": "bonus_effect",
+        "weight": 20,
+        "additionalEffects": true
+      },
+      {
+        "type": "failed_mutation",
+        "weight": 10,
+        "randomPotion": true
+      }
+    ]
+  },
+  "marketDemand": {
+    "popular": [
+      "healing_standard",
+      "strength_minor",
+      "dragon_power",
+      "flight"
+    ],
+    "unpopular": [
+      "healing_minor",
+      "immortality",
+      "time_acceleration"
+    ],
+    "priceFactors": {
+      "war": {
+        "affectedTypes": ["healing", "enhancement"],
+        "priceMultiplier": 1.5
+      },
+      "exploration": {
+        "affectedTypes": ["special"],
+        "priceMultiplier": 1.3
+      },
+      "magic_festival": {
+        "affectedTypes": ["elemental"],
+        "priceMultiplier": 1.8
+      },
+      "plague": {
+        "affectedTypes": ["healing"],
+        "priceMultiplier": 2.5
+      }
+    }
+  },
+  "craftingConfig": {
+    "maxQueueSize": 20,
+    "baseSlots": 5,
+    "employeeSlotBonus": 0.5,
+    "speedupDustCost": 1,
+    "cancelPenalty": 1.0
+  }
+}

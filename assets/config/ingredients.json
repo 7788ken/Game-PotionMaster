@@ -1,0 +1,600 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2025-10-09",
+  "categories": {
+    "herbs": {
+      "name": "植物类",
+      "description": "基础植物材料，主要用于制作治疗和增益类药水"
+    },
+    "minerals": {
+      "name": "矿物类",
+      "description": "魔法矿物，主要用于强化和防护类药水"
+    },
+    "animals": {
+      "name": "动物材料类",
+      "description": "稀有动物材料，主要用于高级和特殊药水"
+    },
+    "essences": {
+      "name": "魔法精华类",
+      "description": "纯粹的魔法能量，用于顶级药水制作"
+    }
+  },
+  "rarities": {
+    "common": {
+      "name": "普通",
+      "color": "#FFFFFF",
+      "priceMultiplier": 1.0,
+      "marketChance": 0.70
+    },
+    "rare": {
+      "name": "稀有",
+      "color": "#4169E1",
+      "priceMultiplier": 1.5,
+      "marketChance": 0.25
+    },
+    "epic": {
+      "name": "史诗",
+      "color": "#9370DB",
+      "priceMultiplier": 2.5,
+      "marketChance": 0.04
+    },
+    "legendary": {
+      "name": "传说",
+      "color": "#FF8C00",
+      "priceMultiplier": 5.0,
+      "marketChance": 0.01
+    }
+  },
+  "ingredients": {
+    "herb_basil": {
+      "id": "herb_basil",
+      "name": "罗勒",
+      "category": "herbs",
+      "rarity": "common",
+      "basePrice": 5,
+      "marketChance": 0.30,
+      "description": "常见的香草，带有淡淡清香",
+      "iconPath": "assets/icons/ingredients/herb_basil.png",
+      "effects": ["healing", "basic"],
+      "stackSize": 99,
+      "canSell": true,
+      "canTrade": true
+    },
+    "herb_mint": {
+      "id": "herb_mint",
+      "name": "薄荷",
+      "category": "herbs",
+      "rarity": "common",
+      "basePrice": 8,
+      "marketChance": 0.25,
+      "description": "清凉提神的草本植物",
+      "iconPath": "assets/icons/ingredients/herb_mint.png",
+      "effects": ["refreshing", "basic"],
+      "stackSize": 99,
+      "canSell": true,
+      "canTrade": true
+    },
+    "herb_chamomile": {
+      "id": "herb_chamomile",
+      "name": "洋甘菊",
+      "category": "herbs",
+      "rarity": "common",
+      "basePrice": 12,
+      "marketChance": 0.20,
+      "description": "具有安神效果的白色小花",
+      "iconPath": "assets/icons/ingredients/herb_chamomile.png",
+      "effects": ["calming", "sleep"],
+      "stackSize": 99,
+      "canSell": true,
+      "canTrade": true
+    },
+    "herb_ginseng": {
+      "id": "herb_ginseng",
+      "name": "人参",
+      "category": "herbs",
+      "rarity": "common",
+      "basePrice": 25,
+      "marketChance": 0.15,
+      "description": "滋补强身的珍贵药材",
+      "iconPath": "assets/icons/ingredients/herb_ginseng.png",
+      "effects": ["vitality", "stamina"],
+      "stackSize": 50,
+      "canSell": true,
+      "canTrade": true
+    },
+    "herb_dragonleaf": {
+      "id": "herb_dragonleaf",
+      "name": "龙叶草",
+      "category": "herbs",
+      "rarity": "rare",
+      "basePrice": 80,
+      "marketChance": 0.08,
+      "description": "传说中的龙食植物，蕴含龙族之力",
+      "iconPath": "assets/icons/ingredients/herb_dragonleaf.png",
+      "effects": ["dragon_power", "healing_boost"],
+      "stackSize": 20,
+      "canSell": true,
+      "canTrade": true
+    },
+    "herb_moonpetal": {
+      "id": "herb_moonpetal",
+      "name": "月瓣花",
+      "category": "herbs",
+      "rarity": "rare",
+      "basePrice": 120,
+      "marketChance": 0.06,
+      "description": "只在月圆之夜绽放的神奇花朵",
+      "iconPath": "assets/icons/ingredients/herb_moonpetal.png",
+      "effects": ["moon_power", "mana_restore"],
+      "stackSize": 15,
+      "canSell": true,
+      "canTrade": true
+    },
+    "herb_sunflower": {
+      "id": "herb_sunflower",
+      "name": "向阳花",
+      "category": "herbs",
+      "rarity": "rare",
+      "basePrice": 100,
+      "marketChance": 0.07,
+      "description": "追随太阳转动的金色花朵",
+      "iconPath": "assets/icons/ingredients/herb_sunflower.png",
+      "effects": ["sun_power", "light_magic"],
+      "stackSize": 15,
+      "canSell": true,
+      "canTrade": true
+    },
+    "herb_ancient_tree": {
+      "id": "herb_ancient_tree",
+      "name": "古树之心",
+      "category": "herbs",
+      "rarity": "epic",
+      "basePrice": 800,
+      "marketChance": 0.02,
+      "description": "千年古树的生命核心",
+      "iconPath": "assets/icons/ingredients/herb_ancient_tree.png",
+      "effects": ["life_force", "ancient_magic"],
+      "stackSize": 5,
+      "canSell": true,
+      "canTrade": true
+    },
+    "herb_void_flower": {
+      "id": "herb_void_flower",
+      "name": "虚空之花",
+      "category": "herbs",
+      "rarity": "epic",
+      "basePrice": 1200,
+      "marketChance": 0.01,
+      "description": "生长在空间裂隙中的奇异花朵",
+      "iconPath": "assets/icons/ingredients/herb_void_flower.png",
+      "effects": ["space_magic", "teleport"],
+      "stackSize": 3,
+      "canSell": true,
+      "canTrade": false
+    },
+    "herb_world_tree": {
+      "id": "herb_world_tree",
+      "name": "世界树之叶",
+      "category": "herbs",
+      "rarity": "legendary",
+      "basePrice": 10000,
+      "marketChance": 0.001,
+      "description": "世界神树的叶子，蕴含创世之力",
+      "iconPath": "assets/icons/ingredients/herb_world_tree.png",
+      "effects": ["creation", "divine_power"],
+      "stackSize": 1,
+      "canSell": true,
+      "canTrade": false
+    },
+    "mineral_iron": {
+      "id": "mineral_iron",
+      "name": "铁矿石",
+      "category": "minerals",
+      "rarity": "common",
+      "basePrice": 10,
+      "marketChance": 0.25,
+      "description": "常见的金属矿石，含有微量魔法",
+      "iconPath": "assets/icons/ingredients/mineral_iron.png",
+      "effects": ["basic_enhancement", "durability"],
+      "stackSize": 99,
+      "canSell": true,
+      "canTrade": true
+    },
+    "mineral_copper": {
+      "id": "mineral_copper",
+      "name": "铜矿石",
+      "category": "minerals",
+      "rarity": "common",
+      "basePrice": 8,
+      "marketChance": 0.30,
+      "description": "红褐色的金属矿石",
+      "iconPath": "assets/icons/ingredients/mineral_copper.png",
+      "effects": ["conductivity", "basic_magic"],
+      "stackSize": 99,
+      "canSell": true,
+      "canTrade": true
+    },
+    "mineral_salt": {
+      "id": "mineral_salt",
+      "name": "岩盐",
+      "category": "minerals",
+      "rarity": "common",
+      "basePrice": 6,
+      "marketChance": 0.35,
+      "description": "提纯的天然盐结晶",
+      "iconPath": "assets/icons/ingredients/mineral_salt.png",
+      "effects": ["purification", "preservation"],
+      "stackSize": 99,
+      "canSell": true,
+      "canTrade": true
+    },
+    "mineral_silver": {
+      "id": "mineral_silver",
+      "name": "银矿石",
+      "category": "minerals",
+      "rarity": "rare",
+      "basePrice": 90,
+      "marketChance": 0.08,
+      "description": "纯净的银矿，具有驱邪功效",
+      "iconPath": "assets/icons/ingredients/mineral_silver.png",
+      "effects": ["holy_power", "evil_banish"],
+      "stackSize": 30,
+      "canSell": true,
+      "canTrade": true
+    },
+    "mineral_gold": {
+      "id": "mineral_gold",
+      "name": "金矿石",
+      "category": "minerals",
+      "rarity": "rare",
+      "basePrice": 150,
+      "marketChance": 0.05,
+      "description": "珍贵的金矿，蕴含太阳能量",
+      "iconPath": "assets/icons/ingredients/mineral_gold.png",
+      "effects": ["sun_energy", "wealth_boost"],
+      "stackSize": 20,
+      "canSell": true,
+      "canTrade": true
+    },
+    "mineral_crystal": {
+      "id": "mineral_crystal",
+      "name": "魔法水晶",
+      "category": "minerals",
+      "rarity": "rare",
+      "basePrice": 200,
+      "marketChance": 0.04,
+      "description": "天然形成的魔法能量晶体",
+      "iconPath": "assets/icons/ingredients/mineral_crystal.png",
+      "effects": ["pure_magic", "energy_focus"],
+      "stackSize": 15,
+      "canSell": true,
+      "canTrade": true
+    },
+    "mineral_mithril": {
+      "id": "mineral_mithril",
+      "name": "秘银矿石",
+      "category": "minerals",
+      "rarity": "epic",
+      "basePrice": 1500,
+      "marketChance": 0.015,
+      "description": "轻盈而坚固的传说金属",
+      "iconPath": "assets/icons/ingredients/mineral_mithril.png",
+      "effects": ["light_armor", "agility_boost"],
+      "stackSize": 8,
+      "canSell": true,
+      "canTrade": true
+    },
+    "mineral_adamantite": {
+      "id": "mineral_adamantite",
+      "name": "精金矿石",
+      "category": "minerals",
+      "rarity": "epic",
+      "basePrice": 2000,
+      "marketChance": 0.01,
+      "description": "最坚硬的金属，坚不可摧",
+      "iconPath": "assets/icons/ingredients/mineral_adamantite.png",
+      "effects": ["ultimate_defense", "unbreakable"],
+      "stackSize": 5,
+      "canSell": true,
+      "canTrade": true
+    },
+    "mineral_soul_gem": {
+      "id": "mineral_soul_gem",
+      "name": "灵魂宝石",
+      "category": "minerals",
+      "rarity": "legendary",
+      "basePrice": 15000,
+      "marketChance": 0.0005,
+      "description": "封印着强大灵魂的宝石",
+      "iconPath": "assets/icons/ingredients/mineral_soul_gem.png",
+      "effects": ["soul_bind", "summon_aid"],
+      "stackSize": 1,
+      "canSell": true,
+      "canTrade": false
+    },
+    "animal_fur": {
+      "id": "animal_fur",
+      "name": "兽皮",
+      "category": "animals",
+      "rarity": "common",
+      "basePrice": 15,
+      "marketChance": 0.20,
+      "description": "普通野兽的毛皮",
+      "iconPath": "assets/icons/ingredients/animal_fur.png",
+      "effects": ["warmth", "basic_protection"],
+      "stackSize": 50,
+      "canSell": true,
+      "canTrade": true
+    },
+    "animal_horn": {
+      "id": "animal_horn",
+      "name": "兽角",
+      "category": "animals",
+      "rarity": "common",
+      "basePrice": 20,
+      "marketChance": 0.15,
+      "description": "小型动物的角状物",
+      "iconPath": "assets/icons/ingredients/animal_horn.png",
+      "effects": ["sharpness", "strength_boost"],
+      "stackSize": 30,
+      "canSell": true,
+      "canTrade": true
+    },
+    "animal_tooth": {
+      "id": "animal_tooth",
+      "name": "兽牙",
+      "category": "animals",
+      "rarity": "common",
+      "basePrice": 12,
+      "marketChance": 0.25,
+      "description": "锋利的动物牙齿",
+      "iconPath": "assets/icons/ingredients/animal_tooth.png",
+      "effects": ["piercing", "basic_attack"],
+      "stackSize": 99,
+      "canSell": true,
+      "canTrade": true
+    },
+    "animal_dragon_scale": {
+      "id": "animal_dragon_scale",
+      "name": "龙鳞",
+      "category": "animals",
+      "rarity": "rare",
+      "basePrice": 300,
+      "marketChance": 0.03,
+      "description": "真龙的鳞片，极其坚硬",
+      "iconPath": "assets/icons/ingredients/animal_dragon_scale.png",
+      "effects": ["dragon_defense", "fire_resistance"],
+      "stackSize": 10,
+      "canSell": true,
+      "canTrade": true
+    },
+    "animal_phoenix_feather": {
+      "id": "animal_phoenix_feather",
+      "name": "凤凰羽",
+      "category": "animals",
+      "rarity": "rare",
+      "basePrice": 500,
+      "marketChance": 0.02,
+      "description": "不死鸟的羽毛，蕴含重生之力",
+      "iconPath": "assets/icons/ingredients/animal_phoenix_feather.png",
+      "effects": ["rebirth", "fire_immunity"],
+      "stackSize": 5,
+      "canSell": true,
+      "canTrade": true
+    },
+    "animal_unicorn_hair": {
+      "id": "animal_unicorn_hair",
+      "name": "独角兽毛",
+      "category": "animals",
+      "rarity": "rare",
+      "basePrice": 400,
+      "marketChance": 0.02,
+      "description": "独角兽的鬃毛，纯净无比",
+      "iconPath": "assets/icons/ingredients/animal_unicorn_hair.png",
+      "effects": ["purification", "blessing"],
+      "stackSize": 8,
+      "canSell": true,
+      "canTrade": true
+    },
+    "animal_griffin_claw": {
+      "id": "animal_griffin_claw",
+      "name": "狮鹫爪",
+      "category": "animals",
+      "rarity": "epic",
+      "basePrice": 1800,
+      "marketChance": 0.012,
+      "description": "狮鹫的利爪，蕴含天空之力",
+      "iconPath": "assets/icons/ingredients/animal_griffin_claw.png",
+      "effects": ["sky_power", "aerial_combat"],
+      "stackSize": 6,
+      "canSell": true,
+      "canTrade": true
+    },
+    "animal_basilisk_eye": {
+      "id": "animal_basilisk_eye",
+      "name": "蜥蜴眼",
+      "category": "animals",
+      "rarity": "epic",
+      "basePrice": 2500,
+      "marketChance": 0.008,
+      "description": "蜥蜴之眼，具有石化之力",
+      "iconPath": "assets/icons/ingredients/animal_basilisk_eye.png",
+      "effects": ["petrification", "curse_power"],
+      "stackSize": 3,
+      "canSell": true,
+      "canTrade": false
+    },
+    "animal_dragon_heart": {
+      "id": "animal_dragon_heart",
+      "name": "龙之心脏",
+      "category": "animals",
+      "rarity": "legendary",
+      "basePrice": 20000,
+      "marketChance": 0.0005,
+      "description": "古龙的心脏，蕴含无尽力量",
+      "iconPath": "assets/icons/ingredients/animal_dragon_heart.png",
+      "effects": ["dragon_mastery", "ultimate_power"],
+      "stackSize": 1,
+      "canSell": true,
+      "canTrade": false
+    },
+    "essence_wind": {
+      "id": "essence_wind",
+      "name": "风之精华",
+      "category": "essences",
+      "rarity": "rare",
+      "basePrice": 180,
+      "marketChance": 0.05,
+      "description": "凝固的空气元素力量",
+      "iconPath": "assets/icons/ingredients/essence_wind.png",
+      "effects": ["speed_boost", "wind_magic"],
+      "stackSize": 20,
+      "canSell": true,
+      "canTrade": true
+    },
+    "essence_water": {
+      "id": "essence_water",
+      "name": "水之精华",
+      "category": "essences",
+      "rarity": "rare",
+      "basePrice": 160,
+      "marketChance": 0.06,
+      "description": "纯净的水元素能量",
+      "iconPath": "assets/icons/ingredients/essence_water.png",
+      "effects": ["healing", "purification"],
+      "stackSize": 25,
+      "canSell": true,
+      "canTrade": true
+    },
+    "essence_fire": {
+      "id": "essence_fire",
+      "name": "火之精华",
+      "category": "essences",
+      "rarity": "rare",
+      "basePrice": 220,
+      "marketChance": 0.04,
+      "description": "炽热的火元素力量",
+      "iconPath": "assets/icons/ingredients/essence_fire.png",
+      "effects": ["attack_boost", "fire_magic"],
+      "stackSize": 18,
+      "canSell": true,
+      "canTrade": true
+    },
+    "essence_life": {
+      "id": "essence_life",
+      "name": "生命精华",
+      "category": "essences",
+      "rarity": "epic",
+      "basePrice": 3000,
+      "marketChance": 0.01,
+      "description": "纯粹的生命能量本源",
+      "iconPath": "assets/icons/ingredients/essence_life.png",
+      "effects": ["life_restore", "vitality_boost"],
+      "stackSize": 8,
+      "canSell": true,
+      "canTrade": true
+    },
+    "essence_death": {
+      "id": "essence_death",
+      "name": "死亡精华",
+      "category": "essences",
+      "rarity": "epic",
+      "basePrice": 2800,
+      "marketChance": 0.01,
+      "description": "凝固的死亡能量",
+      "iconPath": "assets/icons/ingredients/essence_death.png",
+      "effects": ["death_touch", "necromancy"],
+      "stackSize": 6,
+      "canSell": true,
+      "canTrade": false
+    },
+    "essence_time": {
+      "id": "essence_time",
+      "name": "时间精华",
+      "category": "essences",
+      "rarity": "epic",
+      "basePrice": 5000,
+      "marketChance": 0.005,
+      "description": "时间的碎片，极其稀有",
+      "iconPath": "assets/icons/ingredients/essence_time.png",
+      "effects": ["time_control", "haste"],
+      "stackSize": 3,
+      "canSell": true,
+      "canTrade": false
+    },
+    "essence_chaos": {
+      "id": "essence_chaos",
+      "name": "混沌精华",
+      "category": "essences",
+      "rarity": "legendary",
+      "basePrice": 50000,
+      "marketChance": 0.0001,
+      "description": "混沌本源的能量碎片",
+      "iconPath": "assets/icons/ingredients/essence_chaos.png",
+      "effects": ["chaos_magic", "reality_warp"],
+      "stackSize": 1,
+      "canSell": true,
+      "canTrade": false
+    },
+    "essence_order": {
+      "id": "essence_order",
+      "name": "秩序精华",
+      "category": "essences",
+      "rarity": "legendary",
+      "basePrice": 50000,
+      "marketChance": 0.0001,
+      "description": "秩序法则的能量结晶",
+      "iconPath": "assets/icons/ingredients/essence_order.png",
+      "effects": ["law_magic", "stabilization"],
+      "stackSize": 1,
+      "canSell": true,
+      "canTrade": false
+    }
+  },
+  "marketConfig": {
+    "refreshInterval": 600,
+    "refreshCount": {
+      "min": 15,
+      "max": 25
+    },
+    "rarityDistribution": {
+      "common": 0.70,
+      "rare": 0.25,
+      "epic": 0.04,
+      "legendary": 0.01
+    },
+    "priceFluctuation": {
+      "min": 0.8,
+      "max": 1.3,
+      "updateInterval": 21600
+    }
+  },
+  "eventDrops": {
+    "normal": {
+      "rarityRange": ["common", "rare"],
+      "dropChance": 0.6
+    },
+    "rare": {
+      "rarityRange": ["rare", "epic"],
+      "dropChance": 0.3
+    },
+    "legendary": {
+      "rarityRange": ["epic", "legendary"],
+      "dropChance": 0.1
+    }
+  },
+  "taskRewards": {
+    "daily": {
+      "rarityRange": ["common", "rare"],
+      "rewardCount": {"min": 2, "max": 5}
+    },
+    "main": {
+      "rarityRange": ["rare", "epic"],
+      "rewardCount": {"min": 1, "max": 3}
+    },
+    "challenge": {
+      "rarityRange": ["epic", "legendary"],
+      "rewardCount": {"min": 1, "max": 2}
+    }
+  }
+}
