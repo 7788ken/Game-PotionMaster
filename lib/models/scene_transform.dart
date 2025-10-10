@@ -14,4 +14,12 @@ class SceneTransform {
       designPoint.dy * scale + offset.dy,
     );
   }
+
+  /// 将屏幕坐标转换回设计稿坐标，避免调试时瞎猜。
+  Offset toDesign(Offset scenePoint) {
+    return Offset(
+      (scenePoint.dx - offset.dx) / scale,
+      (scenePoint.dy - offset.dy) / scale,
+    );
+  }
 }
