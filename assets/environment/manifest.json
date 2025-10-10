@@ -1,0 +1,29 @@
+{
+  "backgrounds": [
+    {
+      "id": "bg_interior_main_night",
+      "file": "environment/bg/bg_interior_main_night@1.6x.png",
+      "category": "main_scene",
+      "resolution": [1536, 2732],
+      "scale": 1.6,
+      "status": "后期中",
+      "source": {
+        "generator": "Google Banana · Pixel Illustration",
+        "reference_image": "docs/概念图/游戏主界面 4.jpeg",
+        "prompt": "isometric pixel art mystical forest backdrop, twilight sky, pine tree silhouettes, distant village roofs, fireflies, gentle depth fog, warm candle glow",
+        "negative_prompt": "characters, ui icons, text, neon lighting, smoke overlay",
+        "parameters": {
+          "reference_weight": 0.6,
+          "creativity": "35%",
+          "sharpness": "70%",
+          "style_strength": "55%"
+        }
+      },
+      "post_process": [
+        "Photoshop 色阶调整统一色板",
+        "Aseprite 去除边缘杂点"
+      ],
+      "notes": "PNG 已入库，后续完成调色与去噪后更新状态。"
+    }
+  ]
+}
