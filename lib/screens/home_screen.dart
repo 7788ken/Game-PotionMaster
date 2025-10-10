@@ -4,8 +4,10 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../constants/grid_constants.dart';
 import '../theme/app_colors.dart';
 import '../models/scene_transform.dart';
+import '../services/config_service.dart';
 import '../widgets/resource_bar.dart';
 import '../widgets/side_action_buttons.dart';
 import '../widgets/bottom_nav_bar.dart';
@@ -17,33 +19,6 @@ class HomeScreen extends StatefulWidget {
   static const String backgroundAsset =
       'assets/environment/bg/bg_interior_main_night@1.6x.png';
   static const Size _designSize = Size(1536, 2732);
-  static const List<Offset> _wizardPath = [
-    Offset(469, 2486),
-    Offset(535, 2433),
-    Offset(584, 2383),
-    Offset(623, 2327),
-    Offset(644, 2283),
-    Offset(651, 2218),
-    Offset(577, 2176),
-    Offset(510, 2167),
-    Offset(415, 2150),
-    Offset(355, 2113),
-    Offset(294, 2085),
-    Offset(281, 2026),
-    Offset(283, 1956),
-    Offset(297, 1902),
-    Offset(338, 1862),
-    Offset(403, 1831),
-    Offset(469, 1795),
-    Offset(544, 1758),
-    Offset(553, 1716),
-    Offset(567, 1687),
-    Offset(585, 1618),
-    Offset(591, 1574),
-    Offset(609, 1531),
-    Offset(641, 1499),
-    Offset(678, 1476),
-  ];
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -54,6 +29,66 @@ class _HomeScreenState extends State<HomeScreen> {
       const SceneTransform(scale: 1, offset: Offset.zero);
   bool _isRecording = false;
   final List<Offset> _recordedPoints = [];
+  bool _showActivityBadge = true; // 控制紧急订单通知显示
+  int? _draggingNodeIndex; // 正在拖拽的节点索引
+
+  // NPC 动画状态
+  bool _showNpc = true; // 是否显示 NPC
+  bool _isExiting = false; // 是否正在离场
+  bool _showExclamation = false; // 是否显示感叹号(进场完成后)
+
+  // NPC 配置
+  List<Offset> _wizardPath = []; // 进场路径
+  List<Offset> _exitPath = []; // 离场路径
+  double _speed = 180.0; // 移动速度
+  double _scaleMultiplier = 4.0; // 缩放倍数
+  double _footOffsetY = 36.0; // 脚部偏移
+  bool _pathsLoaded = false; // 配置是否已加载
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPaths();
+  }
+
+  /// 从配置文件加载 NPC 配置(路径和动画参数)
+  Future<void> _loadPaths() async {
+    try {
+      final npcConfig = await ConfigService.getNpcPath('wizard_customer');
+
+      if (npcConfig != null && mounted) {
+        setState(() {
+          _wizardPath = npcConfig.enterPath;
+          _exitPath = npcConfig.exitPath;
+          _speed = npcConfig.animation.speed;
+          _scaleMultiplier = npcConfig.animation.scaleMultiplier;
+          _footOffsetY = npcConfig.animation.footOffsetY;
+          _pathsLoaded = true;
+        });
+      } else {
+        throw Exception('NPC config not found for wizard_customer');
+      }
+    } catch (e) {
+      debugPrint('Failed to load NPC config: $e');
+      // 使用默认配置作为后备
+      if (mounted) {
+        setState(() {
+          _wizardPath = [
+            const Offset(480, 2416),
+            const Offset(672, 1584),
+          ];
+          _exitPath = [
+            const Offset(640, 1472),
+            const Offset(224, 2544),
+          ];
+          _speed = 180.0;
+          _scaleMultiplier = 4.0;
+          _footOffsetY = 36.0;
+          _pathsLoaded = true;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,9 +105,12 @@ class _HomeScreenState extends State<HomeScreen> {
           body: Stack(
             children: [
               Positioned.fill(
-                child: Listener(
+                child: GestureDetector(
                   behavior: HitTestBehavior.translucent,
-                  onPointerDown: _handlePointerDown,
+                  onTapDown: _handleTapDown,
+                  onPanStart: _handlePanStart,
+                  onPanUpdate: _handlePanUpdate,
+                  onPanEnd: _handlePanEnd,
                   child: Stack(
                     children: [
                       Positioned(
@@ -99,29 +137,49 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                       ),
-                      if (_recordedPoints.length >= 2)
+                      if (_isRecording)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: CustomPaint(
+                              painter: _GridPainter(
+                                transform: transform,
+                                designSize: HomeScreen._designSize,
+                              ),
+                            ),
+                          ),
+                        ),
+                      if (_recordedPoints.isNotEmpty)
                         Positioned.fill(
                           child: IgnorePointer(
                             child: CustomPaint(
                               painter: _RecordedPathPainter(
                                 points: List<Offset>.of(_recordedPoints),
                                 transform: transform,
+                                draggingNodeIndex: _draggingNodeIndex,
                               ),
                             ),
                           ),
                         ),
-                      NpcWalker(
-                        transform: transform,
-                        path: HomeScreen._wizardPath,
-                      ),
+                      if (_showNpc && _pathsLoaded && _wizardPath.isNotEmpty)
+                        NpcWalker(
+                          key: ValueKey(_isExiting ? 'exit' : 'enter'),
+                          transform: transform,
+                          path: _isExiting ? _exitPath : _wizardPath,
+                          speed: _speed, // 从配置文件加载
+                          scaleMultiplier: _scaleMultiplier, // 从配置文件加载
+                          footOffsetY: _footOffsetY, // 从配置文件加载
+                          onPathCompleted: _handlePathCompleted,
+                        ),
+                      if (_showExclamation)
+                        _buildExclamationBubble(transform),
                     ],
                   ),
                 ),
               ),
               SafeArea(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: Column(
                     children: [
                       const ResourceBar(),
@@ -129,7 +187,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       Expanded(
                         child: Stack(
                           children: [
-                            _buildActivityBadge(context),
+                            if (_showActivityBadge)
+                              _buildActivityBadge(context),
                             const Align(
                               alignment: Alignment.centerRight,
                               child: SideActionButtons(),
@@ -154,32 +213,99 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _handlePointerDown(PointerDownEvent event) {
+  /// 检测点击位置附近是否有节点
+  int? _findNearbyNode(Offset designPoint) {
+    const hitRadius = 20.0; // 点击检测半径(设计坐标像素)
+
+    for (var i = 0; i < _recordedPoints.length; i++) {
+      final nodePos = _recordedPoints[i];
+      final distance = (nodePos - designPoint).distance;
+      if (distance <= hitRadius) {
+        return i;
+      }
+    }
+    return null;
+  }
+
+  void _handleTapDown(TapDownDetails details) {
     if (!_isRecording) {
       return;
     }
-    final designPoint = _currentTransform.toDesign(event.localPosition);
-    final bool inScene =
-        designPoint.dx >= 0 &&
+
+    final designPoint = _currentTransform.toDesign(details.localPosition);
+    final bool inScene = designPoint.dx >= 0 &&
         designPoint.dy >= 0 &&
         designPoint.dx <= HomeScreen._designSize.width &&
         designPoint.dy <= HomeScreen._designSize.height;
+
     if (!inScene) {
       return;
     }
 
-    final rounded = Offset(
-      designPoint.dx.roundToDouble(),
-      designPoint.dy.roundToDouble(),
-    );
-    if (_recordedPoints.isNotEmpty &&
-        (_recordedPoints.last - rounded).distance <= 1) {
+    // 检查是否点击了已有节点
+    final nodeIndex = _findNearbyNode(designPoint);
+    if (nodeIndex != null) {
+      // 点击已有节点,准备拖拽(在 onPanStart 中处理)
+      return;
+    }
+
+    // 对齐到 2.5D 等距网格
+    final snapped = GridConstants.snapToGrid(designPoint);
+
+    // 防止重复添加相同的格子点
+    if (_recordedPoints.isNotEmpty && _recordedPoints.last == snapped) {
       return;
     }
 
     setState(() {
-      _recordedPoints.add(rounded);
+      _recordedPoints.add(snapped);
     });
+  }
+
+  void _handlePanStart(DragStartDetails details) {
+    if (!_isRecording) {
+      return;
+    }
+
+    final designPoint = _currentTransform.toDesign(details.localPosition);
+    final nodeIndex = _findNearbyNode(designPoint);
+
+    if (nodeIndex != null) {
+      setState(() {
+        _draggingNodeIndex = nodeIndex;
+      });
+    }
+  }
+
+  void _handlePanUpdate(DragUpdateDetails details) {
+    if (!_isRecording || _draggingNodeIndex == null) {
+      return;
+    }
+
+    final designPoint = _currentTransform.toDesign(details.localPosition);
+    final bool inScene = designPoint.dx >= 0 &&
+        designPoint.dy >= 0 &&
+        designPoint.dx <= HomeScreen._designSize.width &&
+        designPoint.dy <= HomeScreen._designSize.height;
+
+    if (!inScene) {
+      return;
+    }
+
+    // 对齐到 2.5D 等距网格
+    final snapped = GridConstants.snapToGrid(designPoint);
+
+    setState(() {
+      _recordedPoints[_draggingNodeIndex!] = snapped;
+    });
+  }
+
+  void _handlePanEnd(DragEndDetails details) {
+    if (_draggingNodeIndex != null) {
+      setState(() {
+        _draggingNodeIndex = null;
+      });
+    }
   }
 
   void _handleDebugAction(_DebugMenuAction action) {
@@ -191,9 +317,7 @@ class _HomeScreenState extends State<HomeScreen> {
             _recordedPoints.clear();
           }
         });
-        final start = _isRecording
-            ? '开始录制路径，点击场景叠加节点。'
-            : '路径录制已停止。';
+        final start = _isRecording ? '开始录制路径，点击场景叠加节点。' : '路径录制已停止。';
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(start)),
         );
@@ -212,6 +336,49 @@ class _HomeScreenState extends State<HomeScreen> {
           const SnackBar(content: Text('路径已清空。')),
         );
         break;
+      case _DebugMenuAction.deleteNode:
+        _deleteLastNode();
+        break;
+    }
+  }
+
+  void _deleteLastNode() {
+    if (_recordedPoints.isEmpty) {
+      return;
+    }
+    setState(() {
+      _recordedPoints.removeLast();
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('已删除最后一个节点 (剩余 ${_recordedPoints.length} 个)'),
+        duration: const Duration(milliseconds: 1500),
+      ),
+    );
+  }
+
+  /// 处理 NPC 路径完成回调
+  void _handlePathCompleted() {
+    if (!_isExiting) {
+      // 进场路径完成,显示感叹号
+      setState(() {
+        _showExclamation = true;
+      });
+    } else {
+      // 离场路径完成,隐藏 NPC
+      setState(() {
+        _showNpc = false;
+      });
+    }
+  }
+
+  /// 点击 NPC 触发离场
+  void _handleNpcTap() {
+    if (_showExclamation && !_isExiting) {
+      setState(() {
+        _showExclamation = false;
+        _isExiting = true;
+      });
     }
   }
 
@@ -237,8 +404,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content:
-            Text('路径已复制（${_recordedPoints.length} 个节点）。'),
+        content: Text('路径已复制（${_recordedPoints.length} 个节点）。'),
       ),
     );
   }
@@ -265,7 +431,8 @@ class _HomeScreenState extends State<HomeScreen> {
         child: PopupMenuButton<_DebugMenuAction>(
           onSelected: _handleDebugAction,
           color: AppColors.overlay.withOpacity(0.95),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           itemBuilder: (context) => [
             PopupMenuItem(
               value: _DebugMenuAction.toggleRecording,
@@ -297,13 +464,25 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             PopupMenuItem(
               enabled: _recordedPoints.isNotEmpty,
+              value: _DebugMenuAction.deleteNode,
+              child: Row(
+                children: [
+                  Icon(Icons.remove_circle_outline,
+                      color: AppColors.textPrimary.withOpacity(0.9)),
+                  const SizedBox(width: 8),
+                  const Text('删除最后节点'),
+                ],
+              ),
+            ),
+            PopupMenuItem(
+              enabled: _recordedPoints.isNotEmpty,
               value: _DebugMenuAction.clearPath,
               child: Row(
                 children: [
                   Icon(Icons.delete_outline,
                       color: AppColors.textPrimary.withOpacity(0.9)),
                   const SizedBox(width: 8),
-                  const Text('清空路径'),
+                  const Text('清空全部路径'),
                 ],
               ),
             ),
@@ -312,8 +491,7 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
               color: AppColors.overlay.withOpacity(0.85),
               borderRadius: BorderRadius.circular(14),
-              border:
-                  Border.all(color: AppColors.accentGold.withOpacity(0.45)),
+              border: Border.all(color: AppColors.accentGold.withOpacity(0.45)),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: Row(
@@ -344,8 +522,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final text = _isRecording
         ? '录制中 · ${_recordedPoints.length} 个节点\n点背景继续增加节点'
         : '已记录 ${_recordedPoints.length} 个节点';
-    final borderColor =
-        _isRecording ? AppColors.danger : AppColors.accentGold;
+    final borderColor = _isRecording ? AppColors.danger : AppColors.accentGold;
     return SafeArea(
       minimum: const EdgeInsets.only(left: 16, top: 72),
       child: Align(
@@ -388,12 +565,29 @@ class _HomeScreenState extends State<HomeScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '紧急订单',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.accentGold,
-                        fontWeight: FontWeight.bold,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      '紧急订单',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            color: AppColors.accentGold,
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _showActivityBadge = false;
+                        });
+                      },
+                      child: Icon(
+                        Icons.close,
+                        size: 18,
+                        color: AppColors.textPrimary.withOpacity(0.6),
                       ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -453,15 +647,158 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
+  /// 在 NPC 头上绘制感叹号气泡
+  Widget _buildExclamationBubble(SceneTransform transform) {
+    // NPC 停留在进场路径的最后一个点
+    if (_wizardPath.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final npcPosition = _wizardPath.last;
+    final scenePoint = transform.toScene(npcPosition);
+
+    // 气泡位置:NPC 上方 80px (场景坐标)
+    final bubbleOffset = scenePoint.translate(0, -80 * transform.scale);
+
+    return Positioned(
+      left: bubbleOffset.dx - 20, // 气泡宽度的一半
+      top: bubbleOffset.dy - 20, // 气泡高度的一半
+      child: GestureDetector(
+        onTap: _handleNpcTap,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0.8, end: 1.1),
+          duration: const Duration(milliseconds: 600),
+          curve: Curves.easeInOut,
+          builder: (context, scale, child) {
+            return Transform.scale(
+              scale: scale,
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.danger, width: 3),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.danger.withOpacity(0.3),
+                      blurRadius: 8,
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: const Center(
+                  child: Text(
+                    '!',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.danger,
+                      height: 1.0,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+          onEnd: () {
+            // 动画结束后反向播放(通过重新构建实现呼吸效果)
+            if (mounted && _showExclamation) {
+              setState(() {});
+            }
+          },
+        ),
+      ),
+    );
+  }
 }
 
-enum _DebugMenuAction { toggleRecording, copyPath, clearPath }
+enum _DebugMenuAction { toggleRecording, copyPath, clearPath, deleteNode }
+
+/// 绘制 2.5D 等距视角的菱形格子网格
+class _GridPainter extends CustomPainter {
+  _GridPainter({required this.transform, required this.designSize});
+
+  final SceneTransform transform;
+  final Size designSize;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final gridPaint = Paint()
+      ..color = AppColors.accentGold.withOpacity(0.15)
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+
+    // 计算需要绘制的逻辑网格范围
+    // 将屏幕四个角转换为逻辑网格坐标
+    final corners = [
+      GridConstants.screenToGrid(Offset.zero),
+      GridConstants.screenToGrid(Offset(designSize.width, 0)),
+      GridConstants.screenToGrid(Offset(0, designSize.height)),
+      GridConstants.screenToGrid(Offset(designSize.width, designSize.height)),
+    ];
+
+    // 找出所有角落的 gridX 和 gridY 范围
+    var minGridX = corners[0].dx;
+    var maxGridX = corners[0].dx;
+    var minGridY = corners[0].dy;
+    var maxGridY = corners[0].dy;
+
+    for (final corner in corners) {
+      if (corner.dx < minGridX) minGridX = corner.dx;
+      if (corner.dx > maxGridX) maxGridX = corner.dx;
+      if (corner.dy < minGridY) minGridY = corner.dy;
+      if (corner.dy > maxGridY) maxGridY = corner.dy;
+    }
+
+    // 扩展范围以确保覆盖整个屏幕
+    minGridX = minGridX.floor() - 5;
+    maxGridX = maxGridX.ceil() + 5;
+    minGridY = minGridY.floor() - 5;
+    maxGridY = maxGridY.ceil() + 5;
+
+    // 绘制水平线(逻辑网格的 Y 轴线,在屏幕上是左下到右上的斜线)
+    for (var gridY = minGridY.toInt(); gridY <= maxGridY.toInt(); gridY++) {
+      final startGrid = Offset(minGridX, gridY.toDouble());
+      final endGrid = Offset(maxGridX, gridY.toDouble());
+      final startScreen = GridConstants.gridToScreen(startGrid);
+      final endScreen = GridConstants.gridToScreen(endGrid);
+
+      final startSceneScreen = transform.toScene(startScreen);
+      final endSceneScreen = transform.toScene(endScreen);
+      canvas.drawLine(startSceneScreen, endSceneScreen, gridPaint);
+    }
+
+    // 绘制垂直线(逻辑网格的 X 轴线,在屏幕上是左上到右下的斜线)
+    for (var gridX = minGridX.toInt(); gridX <= maxGridX.toInt(); gridX++) {
+      final startGrid = Offset(gridX.toDouble(), minGridY);
+      final endGrid = Offset(gridX.toDouble(), maxGridY);
+      final startScreen = GridConstants.gridToScreen(startGrid);
+      final endScreen = GridConstants.gridToScreen(endGrid);
+
+      final startSceneScreen = transform.toScene(startScreen);
+      final endSceneScreen = transform.toScene(endScreen);
+      canvas.drawLine(startSceneScreen, endSceneScreen, gridPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _GridPainter oldDelegate) {
+    return oldDelegate.transform != transform ||
+        oldDelegate.designSize != designSize;
+  }
+}
 
 class _RecordedPathPainter extends CustomPainter {
-  _RecordedPathPainter({required this.points, required this.transform});
+  _RecordedPathPainter({
+    required this.points,
+    required this.transform,
+    this.draggingNodeIndex,
+  });
 
   final List<Offset> points;
   final SceneTransform transform;
+  final int? draggingNodeIndex;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -469,6 +806,7 @@ class _RecordedPathPainter extends CustomPainter {
       return;
     }
 
+    // 绘制路径连线
     if (points.length >= 2) {
       final path = Path();
       final first = transform.toScene(points.first);
@@ -486,15 +824,52 @@ class _RecordedPathPainter extends CustomPainter {
       canvas.drawPath(path, linePaint);
     }
 
-    final startPaint = Paint()
-      ..color = AppColors.danger.withOpacity(0.95);
-    final nodePaint = Paint()
-      ..color = AppColors.accentGold.withOpacity(0.9);
+    // 绘制节点
+    final startPaint = Paint()..color = AppColors.danger.withOpacity(0.95);
+    final nodePaint = Paint()..color = AppColors.accentGold.withOpacity(0.9);
+    final draggingPaint = Paint()..color = Colors.cyan.withOpacity(0.95);
+    final draggingOutlinePaint = Paint()
+      ..color = Colors.white.withOpacity(0.8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
 
     for (var i = 0; i < points.length; i++) {
       final scenePoint = transform.toScene(points[i]);
-      final radius = i == 0 ? 8.0 : 6.0;
-      canvas.drawCircle(scenePoint, radius, i == 0 ? startPaint : nodePaint);
+      final isDragging = i == draggingNodeIndex;
+      final isStart = i == 0;
+
+      if (isDragging) {
+        // 正在拖拽的节点:更大,青色,带白色外圈
+        canvas.drawCircle(scenePoint, 10.0, draggingPaint);
+        canvas.drawCircle(scenePoint, 10.0, draggingOutlinePaint);
+      } else {
+        // 普通节点
+        final radius = isStart ? 8.0 : 6.0;
+        canvas.drawCircle(scenePoint, radius, isStart ? startPaint : nodePaint);
+      }
+
+      // 绘制节点编号
+      if (!isDragging) {
+        final textPainter = TextPainter(
+          text: TextSpan(
+            text: '${i + 1}',
+            style: TextStyle(
+              color: Colors.white.withOpacity(0.9),
+              fontSize: isStart ? 10 : 8,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        );
+        textPainter.layout();
+        textPainter.paint(
+          canvas,
+          scenePoint.translate(
+            -textPainter.width / 2,
+            -textPainter.height / 2,
+          ),
+        );
+      }
     }
   }
 
@@ -502,6 +877,7 @@ class _RecordedPathPainter extends CustomPainter {
   bool shouldRepaint(covariant _RecordedPathPainter oldDelegate) {
     return oldDelegate.points.length != points.length ||
         oldDelegate.points != points ||
-        oldDelegate.transform != transform;
+        oldDelegate.transform != transform ||
+        oldDelegate.draggingNodeIndex != draggingNodeIndex;
   }
 }

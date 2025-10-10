@@ -1,4 +1,16 @@
 {
+  "_comment": "NPC 配置文件 - 定义顾客类型、动画参数、行走路径和对话内容",
+  "_schema": {
+    "animation": {
+      "speed": "移动速度(设计坐标像素/秒),数值越大移动越快",
+      "scaleMultiplier": "精灵渲染缩放倍数,调整 NPC 显示大小(基于 32×48px 精灵图)",
+      "footOffsetY": "脚部垂直偏移量(像素),正值向下,负值向上,用于对齐等距视角地面"
+    },
+    "paths": {
+      "enter": "进场路径点数组,基于设计分辨率(1536×2732)的坐标",
+      "exit": "离场路径点数组,基于设计分辨率(1536×2732)的坐标"
+    }
+  },
   "version": "1.0",
   "lastUpdated": "2025-10-09",
   "designBasis": "基于原始游戏策划文档的经营循环设计",
@@ -63,8 +75,42 @@
       "probability": 0.1,
       "preferredPotions": ["mana_elixir", "healing_standard", "arcane_focus"],
       "purchaseQuantity": {"min": 1, "max": 2},
-      "sprite": "assets/characters/npc/npc-01.png",
-      "pathId": "wizard_customer",
+      "sprite": "assets/characters/npc/npc-02.png",
+      "animation": {
+        "speed": 220,
+        "scaleMultiplier": 4.0,
+        "footOffsetY": 36
+      },
+      "paths": {
+        "enter": [
+          [320, 2720],
+          [640, 2240],
+          [160, 1968],
+          [512, 1792],
+          [640, 1728],
+          [576, 1696],
+          [544, 1680],
+          [576, 1664],
+          [576, 1632],
+          [576, 1600],
+          [576, 1536],
+          [640, 1504],
+          [672, 1488]
+        ],
+        "exit": [
+          [640, 1472],
+          [768, 1536],
+          [576, 1632],
+          [544, 1712],
+          [672, 1776],
+          [736, 1776],
+          [992, 1904],
+          [960, 2048],
+          [640, 2208],
+          [608, 2352],
+          [224, 2544]
+        ]
+      },
       "dialogues": {
         "purchase": [
           "这配方的魔力波动不错。",
