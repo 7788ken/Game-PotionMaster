@@ -20,9 +20,9 @@ class SideActionButtons extends StatelessWidget {
             borderRadius: BorderRadius.circular(24),
             border: Border.all(color: AppColors.accentGold.withOpacity(0.3)),
           ),
-          child: Column(
+          child: const Column(
             mainAxisSize: MainAxisSize.min,
-            children: const [
+            children: [
               _SideButton(
                 icon: Icons.check_circle_outline,
                 label: '任务',

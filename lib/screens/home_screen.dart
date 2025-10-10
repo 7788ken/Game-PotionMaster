@@ -17,13 +17,13 @@ class HomeScreen extends StatelessWidget {
       'assets/environment/bg/bg_interior_main_night@1.6x.png';
   static const Size _designSize = Size(1536, 2732);
   static const List<Offset> _wizardPath = [
-    Offset(-80, 2500),
-    Offset(120, 2260),
-    Offset(260, 2050),
-    Offset(360, 1870),
-    Offset(460, 1700),
-    Offset(510, 1600),
-    Offset(540, 1520),
+    Offset(768, 2700),
+    Offset(768, 2360),
+    Offset(900, 2140),
+    Offset(900, 1880),
+    Offset(1030, 1700),
+    Offset(1150, 1580),
+    Offset(1260, 1480),
   ];
 
   @override

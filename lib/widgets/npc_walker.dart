@@ -15,6 +15,7 @@ class NpcWalker extends StatefulWidget {
     required this.transform,
     required this.path,
     this.speed = 220,
+    this.scaleMultiplier = 4.0,
   });
 
     /// 场景缩放与偏移参数。
@@ -25,6 +26,9 @@ class NpcWalker extends StatefulWidget {
 
   /// 移动速度（设计坐标像素/秒）。
   final double speed;
+
+  /// 精灵渲染缩放倍数，别tm又说显得小。
+  final double scaleMultiplier;
 
   static const spriteAsset = 'assets/characters/npc/npc-01.png';
 
@@ -53,7 +57,7 @@ class _NpcWalkerState extends State<NpcWalker> with SingleTickerProviderStateMix
   @override
   void initState() {
     super.initState();
-    _path = List<Offset>.from(widget.path);
+    _path = _expandPath(List<Offset>.from(widget.path));
     if (_path.length < 2) {
       throw ArgumentError('NPC path must contain at least two points.');
     }
@@ -61,6 +65,28 @@ class _NpcWalkerState extends State<NpcWalker> with SingleTickerProviderStateMix
     _targetIndex = 1;
     _ticker = createTicker(_onTick)..start();
     _loadSprite();
+  }
+
+  List<Offset> _expandPath(List<Offset> path) {
+    if (path.length < 2) {
+      return path;
+    }
+    final expanded = <Offset>[path.first];
+    for (var i = 1; i < path.length; i++) {
+      final current = expanded.last;
+      final target = path[i];
+      if (current.dy != target.dy) {
+        expanded.add(Offset(current.dx, target.dy));
+      }
+      final lastAfterVertical = expanded.last;
+      if (lastAfterVertical.dx != target.dx) {
+        expanded.add(Offset(target.dx, lastAfterVertical.dy));
+      }
+      if (expanded.last != target) {
+        expanded.add(target);
+      }
+    }
+    return expanded;
   }
 
   Future<void> _loadSprite() async {
@@ -165,8 +191,8 @@ class _NpcWalkerState extends State<NpcWalker> with SingleTickerProviderStateMix
 
     final scenePoint = widget.transform.toScene(_position);
     final scaledSize = Size(
-      _frameWidth * widget.transform.scale,
-      _frameHeight * widget.transform.scale,
+      _frameWidth * widget.transform.scale * widget.scaleMultiplier,
+      _frameHeight * widget.transform.scale * widget.scaleMultiplier,
     );
 
     return Positioned(
