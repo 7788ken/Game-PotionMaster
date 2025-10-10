@@ -16,16 +16,19 @@
 
 ```
 Game-MYDS/
-├── assets/                 # 游戏资源文件
-│   ├── images/            # 图片资源
-│   ├── sounds/            # 音效资源
-│   ├── animations/        # 动画资源
-│   └── config/            # 配置文件
-├── docs/                  # 项目文档
-├── 概念图/               # 游戏概念设计图
-├── .spec-workflow/        # 规格化工作流
-├── pubspec.yaml          # Flutter项目配置
-└── README.md             # 项目说明
+├── lib/                     # Flutter 源码
+│   ├── screens/             # 界面与路由
+│   ├── theme/               # 主题与色板
+│   └── widgets/             # 主界面复用部件
+├── assets/
+│   ├── environment/
+│   │   └── bg/              # 主界面背景与环境素材
+│   └── config/              # 配置与数值文件
+├── docs/                    # 项目文档
+├── assets/environment/manifest.json # 素材清单
+├── analysis_options.yaml    # Lints 配置
+├── pubspec.yaml             # Flutter 项目配置
+└── README.md                # 项目说明
 ```
 
 ## 重要文档
@@ -55,6 +58,7 @@ Game-MYDS/
 ## 项目进度
 
 - **2025-10-09**：建立主界面 AI 素材拆分与生成流程文档，并针对 Google Banana 模型降级参数与提示模板
+- **2025-10-10**：初始化 Flutter 工程结构，接入主界面背景并完成 HomeScreen 布局 demo
 - **2025-10-09**：添加游戏背景生成和2D营业场景动画提示词
 - **2025-10-08**：梳理厨房制作队列与员工扩容规则
 - **2025-10-08**：完成NPC系统设计文档
@@ -63,10 +67,11 @@ Game-MYDS/
 
 ## 开发环境设置
 
-1. 确保已安装Flutter SDK和Dart
+1. 确保已安装 Flutter SDK (3.19+) 与 Dart
 2. 克隆项目到本地
-3. 运行 `flutter pub get` 安装依赖
-4. 运行 `flutter run` 启动游戏
+3. 在项目根目录执行 `flutter pub get`
+4. 运行 `flutter run` 启动游戏（主界面默认展示 HomeScreen 背景与 UI 布局）
+5. 执行 `flutter test` 可运行基础 Widget 测试
 
 ## 贡献指南
 

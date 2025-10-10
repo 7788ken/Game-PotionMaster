@@ -1,6 +1,23 @@
+name: potion_master_game
+description: >-
+  魔药大师 Flutter Demo，用于呈现主界面与基础布局，后续迭代集成完整玩法。
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.2.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
 flutter:
+  uses-material-design: true
   assets:
-    - assets/images/
-    - assets/sounds/
-    - assets/animations/
-    - assets/config/employee_titles.json
+    - assets/environment/bg/
