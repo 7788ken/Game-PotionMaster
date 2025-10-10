@@ -9,6 +9,7 @@
 | 类别 | 文件名 | 用途说明 | Banana 模型版本 | 种子/链接 | 参数备忘 | 后期负责人 | 状态 |
 |------|--------|----------|------------------|-----------|----------|--------------|------|
 | environment/bg | environment/bg/bg_interior_main_night@1.6x.png | 主界面夜景主背景 | Pixel Illustration v1 | N/A | ref=0.6, creativity=35%, sharpness=70%, style=55% | 老王 | 后期中 |
+| characters/npc | characters/npc/npc-01.png | 顾客蓝发巫师行走序列 | Banana Pixel v1.4 | N/A | ref=0.55, creativity=30%, sharpness=65% | 老王 | 待入库 |
 | environment/architecture |  |  |  |  |  |  | 待生成 |
 | environment/props |  |  |  |  |  |  | 待生成 |
 | characters/staff |  |  |  |  |  |  | 待生成 |

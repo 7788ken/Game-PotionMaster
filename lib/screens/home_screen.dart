@@ -1,70 +1,116 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../models/scene_transform.dart';
 import '../widgets/resource_bar.dart';
 import '../widgets/side_action_buttons.dart';
 import '../widgets/bottom_nav_bar.dart';
+import '../widgets/npc_walker.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   static const String backgroundAsset =
       'assets/environment/bg/bg_interior_main_night@1.6x.png';
+  static const Size _designSize = Size(1536, 2732);
+  static const List<Offset> _wizardPath = [
+    Offset(-80, 2500),
+    Offset(120, 2260),
+    Offset(260, 2050),
+    Offset(360, 1870),
+    Offset(460, 1700),
+    Offset(510, 1600),
+    Offset(540, 1520),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: Image.asset(
-              backgroundAsset,
-              fit: BoxFit.cover,
-            ),
-          ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withOpacity(0.15),
-                    Colors.black.withOpacity(0.35),
-                  ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final transform = _computeTransform(constraints.biggest);
+        final fittedSize = Size(
+          _designSize.width * transform.scale,
+          _designSize.height * transform.scale,
+        );
+
+        return Scaffold(
+          body: Stack(
+            children: [
+              Positioned(
+                left: transform.offset.dx,
+                top: transform.offset.dy,
+                width: fittedSize.width,
+                height: fittedSize.height,
+                child: Image.asset(
+                  backgroundAsset,
+                  fit: BoxFit.fill,
                 ),
               ),
-            ),
-          ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Column(
-                children: [
-                  const ResourceBar(),
-                  const SizedBox(height: 16),
-                  Expanded(
-                    child: Stack(
-                      children: [
-                        _buildActivityBadge(context),
-                        const Align(
-                          alignment: Alignment.centerRight,
-                          child: SideActionButtons(),
-                        ),
-                        _buildBusinessDataButton(context),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.black.withOpacity(0.15),
+                        Colors.black.withOpacity(0.35),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  const BottomNavBar(),
-                ],
+                ),
               ),
-            ),
+              NpcWalker(
+                transform: transform,
+                path: _wizardPath,
+              ),
+              SafeArea(
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: Column(
+                    children: [
+                      const ResourceBar(),
+                      const SizedBox(height: 16),
+                      Expanded(
+                        child: Stack(
+                          children: [
+                            _buildActivityBadge(context),
+                            const Align(
+                              alignment: Alignment.centerRight,
+                              child: SideActionButtons(),
+                            ),
+                            _buildBusinessDataButton(context),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      const BottomNavBar(),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
+    );
+  }
+
+  SceneTransform _computeTransform(Size viewportSize) {
+    final widthScale = viewportSize.width / _designSize.width;
+    final heightScale = viewportSize.height / _designSize.height;
+    final scale = math.min(widthScale, heightScale);
+    final fittedWidth = _designSize.width * scale;
+    final fittedHeight = _designSize.height * scale;
+    final offsetX = (viewportSize.width - fittedWidth) / 2;
+    final offsetY = (viewportSize.height - fittedHeight) / 2;
+    return SceneTransform(
+      scale: scale,
+      offset: Offset(offsetX, offsetY),
     );
   }
 

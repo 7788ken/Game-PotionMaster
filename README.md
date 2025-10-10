@@ -23,6 +23,8 @@ Game-MYDS/
 ├── assets/
 │   ├── environment/
 │   │   └── bg/              # 主界面背景与环境素材
+│   ├── characters/
+│   │   └── npc/             # NPC 行走序列帧
 │   └── config/              # 配置与数值文件
 ├── docs/                    # 项目文档
 ├── assets/environment/manifest.json # 素材清单
@@ -71,7 +73,7 @@ Game-MYDS/
 2. 克隆项目到本地
 3. 在项目根目录执行 `flutter pub get`
 4. 运行 `flutter run` 启动游戏（主界面默认展示 HomeScreen 背景与 UI 布局）
-5. 执行 `flutter test` 可运行基础 Widget 测试
+5. 执行 `flutter test` 可运行基础 Widget 测试（NPC 路径与动画存在占位资源，替换 `assets/characters/customers/wizard_walker.png` 即可）
 
 ## 贡献指南
 

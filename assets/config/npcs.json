@@ -56,6 +56,24 @@
           "价格需要再优惠"
         ]
       }
+    },
+    "wizard_customer": {
+      "id": "wizard_customer",
+      "name": "蓝发巫师",
+      "probability": 0.1,
+      "preferredPotions": ["mana_elixir", "healing_standard", "arcane_focus"],
+      "purchaseQuantity": {"min": 1, "max": 2},
+      "sprite": "assets/characters/npc/npc-01.png",
+      "pathId": "wizard_customer",
+      "dialogues": {
+        "purchase": [
+          "这配方的魔力波动不错。",
+          "给我来两瓶标准法力药剂。"
+        ],
+        "reject": [
+          "今天的魔力还够用。"
+        ]
+      }
     }
   },
   "randomEvents": {
