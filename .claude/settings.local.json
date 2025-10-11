@@ -5,7 +5,9 @@
       "Bash(dart:*)",
       "Bash(flutter analyze:*)",
       "Bash(flutter clean:*)",
-      "Bash(flutter pub:*)"
+      "Bash(flutter pub:*)",
+      "Bash(git add:*)",
+      "Read(//Users/lijianqian/.claude/commands/**)"
     ],
     "deny": [],
     "ask": []
