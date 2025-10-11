@@ -94,20 +94,15 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final transform = _computeTransform(constraints.biggest);
+        final viewportSize = constraints.biggest;
+        final widthScale = viewportSize.width / HomeScreen._designSize.width;
+        final heightScale = viewportSize.height / HomeScreen._designSize.height;
+        final useDesignSpace = widthScale >= 1 && heightScale >= 1;
+        final transform = _computeTransform(viewportSize);
         _currentTransform = transform;
         final fittedSize = Size(
           HomeScreen._designSize.width * transform.scale,
           HomeScreen._designSize.height * transform.scale,
-        );
-        final mediaPadding = MediaQuery.of(context).padding;
-        final overlayPadding = EdgeInsets.only(
-          left: transform.offset.dx + mediaPadding.left + 16 * transform.scale,
-          right:
-              transform.offset.dx + mediaPadding.right + 16 * transform.scale,
-          top: transform.offset.dy + mediaPadding.top + 12 * transform.scale,
-          bottom:
-              transform.offset.dy + mediaPadding.bottom + 12 * transform.scale,
         );
 
         return Scaffold(
@@ -129,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         height: fittedSize.height,
                         child: Image.asset(
                           HomeScreen.backgroundAsset,
-                          fit: BoxFit.fill,
+                          fit: BoxFit.cover,
                         ),
                       ),
                       Positioned.fill(
@@ -179,37 +174,18 @@ class _HomeScreenState extends State<HomeScreen> {
                           footOffsetY: _footOffsetY, // 从配置文件加载
                           onPathCompleted: _handlePathCompleted,
                         ),
-                      if (_showExclamation)
-                        _buildExclamationBubble(transform),
+                      if (_showExclamation) _buildExclamationBubble(transform),
                     ],
                   ),
                 ),
               ),
-              Positioned.fill(
-                child: _buildFixedResolutionOverlay(
+              if (useDesignSpace)
+                _buildDesignSpaceOverlay(
                   context: context,
-                  padding: overlayPadding,
-                ),
-              ),
-              Positioned(
-                left: transform.offset.dx +
-                    mediaPadding.left +
-                    16 * transform.scale,
-                top: transform.offset.dy +
-                    mediaPadding.top +
-                    16 * transform.scale,
-                child: _buildDebugMenu(),
-              ),
-              if (_isRecording || _recordedPoints.isNotEmpty)
-                Positioned(
-                  left: transform.offset.dx +
-                      mediaPadding.left +
-                      16 * transform.scale,
-                  top: transform.offset.dy +
-                      mediaPadding.top +
-                      72 * transform.scale,
-                  child: _buildRecordingStatus(),
-                ),
+                  transform: transform,
+                )
+              else
+                _buildScreenSpaceOverlay(context),
             ],
           ),
         );
@@ -217,30 +193,72 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildFixedResolutionOverlay({
+  Widget _buildDesignSpaceOverlay({
     required BuildContext context,
-    required EdgeInsets padding,
+    required SceneTransform transform,
   }) {
+    return Positioned(
+      left: transform.offset.dx,
+      top: transform.offset.dy,
+      width: HomeScreen._designSize.width * transform.scale,
+      height: HomeScreen._designSize.height * transform.scale,
+      child: Transform.scale(
+        scale: transform.scale,
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: HomeScreen._designSize.width,
+          height: HomeScreen._designSize.height,
+          child: _buildHudStack(context, const EdgeInsets.all(16)),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildScreenSpaceOverlay(BuildContext context) {
+    return Positioned.fill(
+      child: SafeArea(
+        child: _buildHudStack(context, const EdgeInsets.all(16)),
+      ),
+    );
+  }
+
+  Widget _buildHudStack(BuildContext context, EdgeInsets padding) {
     return Padding(
       padding: padding,
-      child: Column(
+      child: Stack(
         children: [
-          const ResourceBar(),
-          const SizedBox(height: 16),
-          Expanded(
-            child: Stack(
+          Positioned.fill(
+            child: Column(
               children: [
-                if (_showActivityBadge) _buildActivityBadge(context),
-                const Align(
-                  alignment: Alignment.centerRight,
-                  child: SideActionButtons(),
+                const ResourceBar(),
+                const SizedBox(height: 16),
+                Expanded(
+                  child: Stack(
+                    children: [
+                      if (_showActivityBadge) _buildActivityBadge(context),
+                      const Align(
+                        alignment: Alignment.centerRight,
+                        child: SideActionButtons(),
+                      ),
+                      _buildBusinessDataButton(context),
+                    ],
+                  ),
                 ),
-                _buildBusinessDataButton(context),
+                const SizedBox(height: 16),
+                const BottomNavBar(),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          const BottomNavBar(),
+          Align(
+            alignment: Alignment.topLeft,
+            child: _buildDebugMenu(),
+          ),
+          if (_isRecording || _recordedPoints.isNotEmpty)
+            Positioned(
+              left: 0,
+              top: 56,
+              child: _buildRecordingStatus(),
+            ),
         ],
       ),
     );
@@ -445,7 +463,7 @@ class _HomeScreenState extends State<HomeScreen> {
   SceneTransform _computeTransform(Size viewportSize) {
     final widthScale = viewportSize.width / HomeScreen._designSize.width;
     final heightScale = viewportSize.height / HomeScreen._designSize.height;
-    final scale = math.min(widthScale, heightScale);
+    final scale = math.max(widthScale, heightScale);
     final fittedWidth = HomeScreen._designSize.width * scale;
     final fittedHeight = HomeScreen._designSize.height * scale;
     final offsetX = (viewportSize.width - fittedWidth) / 2;
