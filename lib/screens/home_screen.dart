@@ -100,6 +100,15 @@ class _HomeScreenState extends State<HomeScreen> {
           HomeScreen._designSize.width * transform.scale,
           HomeScreen._designSize.height * transform.scale,
         );
+        final mediaPadding = MediaQuery.of(context).padding;
+        final overlayPadding = EdgeInsets.only(
+          left: transform.offset.dx + mediaPadding.left + 16 * transform.scale,
+          right:
+              transform.offset.dx + mediaPadding.right + 16 * transform.scale,
+          top: transform.offset.dy + mediaPadding.top + 12 * transform.scale,
+          bottom:
+              transform.offset.dy + mediaPadding.bottom + 12 * transform.scale,
+        );
 
         return Scaffold(
           body: Stack(
@@ -176,40 +185,64 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-              SafeArea(
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  child: Column(
-                    children: [
-                      const ResourceBar(),
-                      const SizedBox(height: 16),
-                      Expanded(
-                        child: Stack(
-                          children: [
-                            if (_showActivityBadge)
-                              _buildActivityBadge(context),
-                            const Align(
-                              alignment: Alignment.centerRight,
-                              child: SideActionButtons(),
-                            ),
-                            _buildBusinessDataButton(context),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      const BottomNavBar(),
-                    ],
-                  ),
+              Positioned.fill(
+                child: _buildFixedResolutionOverlay(
+                  context: context,
+                  padding: overlayPadding,
                 ),
               ),
-              _buildDebugMenu(),
+              Positioned(
+                left: transform.offset.dx +
+                    mediaPadding.left +
+                    16 * transform.scale,
+                top: transform.offset.dy +
+                    mediaPadding.top +
+                    16 * transform.scale,
+                child: _buildDebugMenu(),
+              ),
               if (_isRecording || _recordedPoints.isNotEmpty)
-                _buildRecordingStatus(),
+                Positioned(
+                  left: transform.offset.dx +
+                      mediaPadding.left +
+                      16 * transform.scale,
+                  top: transform.offset.dy +
+                      mediaPadding.top +
+                      72 * transform.scale,
+                  child: _buildRecordingStatus(),
+                ),
             ],
           ),
         );
       },
+    );
+  }
+
+  Widget _buildFixedResolutionOverlay({
+    required BuildContext context,
+    required EdgeInsets padding,
+  }) {
+    return Padding(
+      padding: padding,
+      child: Column(
+        children: [
+          const ResourceBar(),
+          const SizedBox(height: 16),
+          Expanded(
+            child: Stack(
+              children: [
+                if (_showActivityBadge) _buildActivityBadge(context),
+                const Align(
+                  alignment: Alignment.centerRight,
+                  child: SideActionButtons(),
+                ),
+                _buildBusinessDataButton(context),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const BottomNavBar(),
+        ],
+      ),
     );
   }
 
@@ -424,95 +457,87 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildDebugMenu() {
-    return SafeArea(
-      minimum: const EdgeInsets.only(left: 16, top: 16),
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: PopupMenuButton<_DebugMenuAction>(
-          onSelected: _handleDebugAction,
-          color: AppColors.overlay.withOpacity(0.95),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          itemBuilder: (context) => [
-            PopupMenuItem(
-              value: _DebugMenuAction.toggleRecording,
-              child: Row(
-                children: [
-                  Icon(
-                    _isRecording
-                        ? Icons.stop_circle_outlined
-                        : Icons.fiber_manual_record,
-                    color:
-                        _isRecording ? AppColors.danger : AppColors.accentGold,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(_isRecording ? '停止路径录制' : '开始路径录制'),
-                ],
+    return PopupMenuButton<_DebugMenuAction>(
+      onSelected: _handleDebugAction,
+      color: AppColors.overlay.withOpacity(0.95),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          value: _DebugMenuAction.toggleRecording,
+          child: Row(
+            children: [
+              Icon(
+                _isRecording
+                    ? Icons.stop_circle_outlined
+                    : Icons.fiber_manual_record,
+                color: _isRecording ? AppColors.danger : AppColors.accentGold,
               ),
-            ),
-            PopupMenuItem(
-              enabled: _recordedPoints.length >= 2,
-              value: _DebugMenuAction.copyPath,
-              child: Row(
-                children: [
-                  Icon(Icons.copy_outlined,
-                      color: AppColors.textPrimary.withOpacity(0.9)),
-                  const SizedBox(width: 8),
-                  Text('复制路径 (${_recordedPoints.length})'),
-                ],
-              ),
-            ),
-            PopupMenuItem(
-              enabled: _recordedPoints.isNotEmpty,
-              value: _DebugMenuAction.deleteNode,
-              child: Row(
-                children: [
-                  Icon(Icons.remove_circle_outline,
-                      color: AppColors.textPrimary.withOpacity(0.9)),
-                  const SizedBox(width: 8),
-                  const Text('删除最后节点'),
-                ],
-              ),
-            ),
-            PopupMenuItem(
-              enabled: _recordedPoints.isNotEmpty,
-              value: _DebugMenuAction.clearPath,
-              child: Row(
-                children: [
-                  Icon(Icons.delete_outline,
-                      color: AppColors.textPrimary.withOpacity(0.9)),
-                  const SizedBox(width: 8),
-                  const Text('清空全部路径'),
-                ],
-              ),
-            ),
-          ],
-          child: Container(
-            decoration: BoxDecoration(
-              color: AppColors.overlay.withOpacity(0.85),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppColors.accentGold.withOpacity(0.45)),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.bug_report_outlined,
-                    color: AppColors.accentGold, size: 18),
-                const SizedBox(width: 6),
-                Text(
-                  '调试工具',
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(color: AppColors.textPrimary),
-                ),
-                const SizedBox(width: 4),
-                const Icon(Icons.keyboard_arrow_down,
-                    color: AppColors.textPrimary, size: 18),
-              ],
-            ),
+              const SizedBox(width: 8),
+              Text(_isRecording ? '停止路径录制' : '开始路径录制'),
+            ],
           ),
+        ),
+        PopupMenuItem(
+          enabled: _recordedPoints.length >= 2,
+          value: _DebugMenuAction.copyPath,
+          child: Row(
+            children: [
+              Icon(Icons.copy_outlined,
+                  color: AppColors.textPrimary.withOpacity(0.9)),
+              const SizedBox(width: 8),
+              Text('复制路径 (${_recordedPoints.length})'),
+            ],
+          ),
+        ),
+        PopupMenuItem(
+          enabled: _recordedPoints.isNotEmpty,
+          value: _DebugMenuAction.deleteNode,
+          child: Row(
+            children: [
+              Icon(Icons.remove_circle_outline,
+                  color: AppColors.textPrimary.withOpacity(0.9)),
+              const SizedBox(width: 8),
+              const Text('删除最后节点'),
+            ],
+          ),
+        ),
+        PopupMenuItem(
+          enabled: _recordedPoints.isNotEmpty,
+          value: _DebugMenuAction.clearPath,
+          child: Row(
+            children: [
+              Icon(Icons.delete_outline,
+                  color: AppColors.textPrimary.withOpacity(0.9)),
+              const SizedBox(width: 8),
+              const Text('清空全部路径'),
+            ],
+          ),
+        ),
+      ],
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.overlay.withOpacity(0.85),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.accentGold.withOpacity(0.45)),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.bug_report_outlined,
+                color: AppColors.accentGold, size: 18),
+            const SizedBox(width: 6),
+            Text(
+              '调试工具',
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: AppColors.textPrimary),
+            ),
+            const SizedBox(width: 4),
+            const Icon(Icons.keyboard_arrow_down,
+                color: AppColors.textPrimary, size: 18),
+          ],
         ),
       ),
     );
@@ -523,25 +548,19 @@ class _HomeScreenState extends State<HomeScreen> {
         ? '录制中 · ${_recordedPoints.length} 个节点\n点背景继续增加节点'
         : '已记录 ${_recordedPoints.length} 个节点';
     final borderColor = _isRecording ? AppColors.danger : AppColors.accentGold;
-    return SafeArea(
-      minimum: const EdgeInsets.only(left: 16, top: 72),
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: Container(
-          decoration: BoxDecoration(
-            color: AppColors.overlay.withOpacity(0.9),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: borderColor.withOpacity(0.65)),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Text(
-            text,
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(color: AppColors.textPrimary),
-          ),
-        ),
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.overlay.withOpacity(0.9),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: borderColor.withOpacity(0.65)),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Text(
+        text,
+        style: Theme.of(context)
+            .textTheme
+            .bodySmall
+            ?.copyWith(color: AppColors.textPrimary),
       ),
     );
   }
